@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Away</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="#/">Ask Away</a>
+  <button class="btn ghost" id="openSettings">AI responders</button>
+  <button class="btn" id="goAsk">Ask a question</button>
+</div></header>
+<main id="app"></main>
+
+<dialog id="settings">
+  <h2>AI responders</h2>
+  <div id="respList"></div>
+  <div class="note">Keys stay in this browser's localStorage and are sent only to the endpoint you enter.</div>
+  <h3>Add a responder</h3>
+  <div class="row" style="margin-bottom:10px">
+    <button class="small" type="button" data-preset="openai">OpenAI</button>
+    <button class="small" type="button" data-preset="anthropic">Claude</button>
+    <button class="small" type="button" data-preset="ollama">Ollama (local)</button>
+    <button class="small" type="button" data-preset="openrouter">OpenRouter</button>
+  </div>
+  <label class="label" for="rName">Display name</label><input id="rName" placeholder="e.g. Professor Claude">
+  <label class="label" for="rType">API type</label>
+  <select id="rType"><option value="openai">OpenAI-compatible (/chat/completions)</option><option value="anthropic">Anthropic (/v1/messages)</option></select>
+  <label class="label" for="rUrl">Base URL</label><input id="rUrl" placeholder="https://api.openai.com/v1">
+  <label class="label" for="rModel">Model</label><input id="rModel" placeholder="model name">
+  <label class="label" for="rKey">API key (optional for local servers)</label><input id="rKey" type="password" autocomplete="off">
+  <div class="row"><button class="btn" id="addResp">Save responder</button><button class="btn ghost" id="closeSettings">Done</button></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
